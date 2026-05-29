@@ -1,7 +1,7 @@
 services:
   overpass:
     image: wiktorn/overpass-api:latest
-    container_name: overpass_picardie
+    container_name: overpass
     entrypoint: ["/bin/sh", "/usr/local/bin/overpass-entrypoint-with-permissions.sh"]
     command: ["/app/docker-entrypoint.sh"]
     ports:
