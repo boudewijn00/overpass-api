@@ -1,0 +1,29 @@
+services:
+  overpass:
+    image: wiktorn/overpass-api:latest
+    container_name: overpass_picardie
+    entrypoint: ["/bin/sh", "/usr/local/bin/overpass-entrypoint-with-permissions.sh"]
+    command: ["/app/docker-entrypoint.sh"]
+    ports:
+      - "12345:80"
+    environment:
+      OVERPASS_MODE: init
+      OVERPASS_META: "yes"
+      OVERPASS_AUTO_MERGE_PBFS: "true"
+      OVERPASS_PBF_INPUT_DIR: /input/pbfs
+      OVERPASS_MERGED_PBF_PATH: /db/merged.osm.pbf
+      OVERPASS_MERGE_SORT: "true"
+      OVERPASS_PLANET_URL: file:///db/merged.osm.pbf
+      OVERPASS_PLANET_PREPROCESS: mv /db/planet.osm.bz2 /db/planet.osm.pbf && osmium cat -o /db/planet.osm.bz2 /db/planet.osm.pbf && rm /db/planet.osm.pbf
+      OVERPASS_COMPRESSION: gz
+      OVERPASS_RULES_LOAD: "10"
+      OVERPASS_STOP_AFTER_INIT: "false"
+      OVERPASS_USE_AREAS: "true"
+    volumes:
+      - ./pbfs:/input/pbfs:ro
+      - ./scripts/overpass-entrypoint-with-permissions.sh:/usr/local/bin/overpass-entrypoint-with-permissions.sh:ro
+      - overpass-db:/db
+    restart: unless-stopped
+
+volumes:
+  overpass-db:
