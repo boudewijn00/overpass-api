@@ -8,7 +8,7 @@ services:
       - "12345:80"
     environment:
       OVERPASS_MODE: init
-      OVERPASS_META: "yes"
+      OVERPASS_META: "false"
       OVERPASS_AUTO_MERGE_PBFS: "true"
       OVERPASS_PBF_INPUT_DIR: /input/pbfs
       OVERPASS_MERGED_PBF_PATH: /db/merged.osm.pbf
@@ -18,7 +18,7 @@ services:
       OVERPASS_COMPRESSION: gz
       OVERPASS_RULES_LOAD: "10"
       OVERPASS_STOP_AFTER_INIT: "false"
-      OVERPASS_USE_AREAS: "true"
+      OVERPASS_USE_AREAS: "false"
     volumes:
       - ./pbfs:/input/pbfs:ro
       - ./scripts/overpass-entrypoint-with-permissions.sh:/usr/local/bin/overpass-entrypoint-with-permissions.sh:ro
