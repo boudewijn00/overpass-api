@@ -10,6 +10,8 @@ services:
       OVERPASS_MODE: init
       OVERPASS_META: "false"
       OVERPASS_AUTO_MERGE_PBFS: "true"
+      # Optional: comma-separated file names from ./pbfs, without spaces.
+      OVERPASS_PBF_FILES: nord-pas-de-calais-260605.osm.pbf,picardie-260605.osm.pbf
       OVERPASS_PBF_INPUT_DIR: /input/pbfs
       OVERPASS_MERGED_PBF_PATH: /db/merged.osm.pbf
       OVERPASS_MERGE_SORT: "true"

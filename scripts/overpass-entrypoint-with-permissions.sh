@@ -15,12 +15,46 @@ merge_input_pbfs() {
   fi
 
   set --
-  while IFS= read -r file; do
-    [ -n "$file" ] || continue
-    set -- "$@" "$file"
-  done <<EOF
+
+  if [ -n "${OVERPASS_PBF_FILES:-}" ]; then
+    old_ifs="$IFS"
+    IFS=','
+    for selected_file in ${OVERPASS_PBF_FILES}; do
+      [ -n "$selected_file" ] || continue
+
+      case "$selected_file" in
+        /*)
+          resolved_file="$selected_file"
+          ;;
+        *)
+          resolved_file="$input_dir/$selected_file"
+          ;;
+      esac
+
+      if [ ! -f "$resolved_file" ]; then
+        echo "Configured PBF file not found: $resolved_file" >&2
+        exit 1
+      fi
+
+      case "$resolved_file" in
+        *.pbf|*.osm.pbf)
+          set -- "$@" "$resolved_file"
+          ;;
+        *)
+          echo "Configured file is not a .pbf: $resolved_file" >&2
+          exit 1
+          ;;
+      esac
+    done
+    IFS="$old_ifs"
+  else
+    while IFS= read -r file; do
+      [ -n "$file" ] || continue
+      set -- "$@" "$file"
+    done <<EOF
 $(find "$input_dir" -maxdepth 1 -type f \( -name '*.pbf' -o -name '*.osm.pbf' \) | sort)
 EOF
+  fi
 
   if [ "$#" -eq 0 ]; then
     echo "No .pbf files found in $input_dir" >&2
